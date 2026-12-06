@@ -1,0 +1,26 @@
+error_code,category,FCE_pct,NUCLE_pct
+ADJ,Adjective,1.36,1.58
+ADJ:FORM,Adjective form,0.28,0.27
+ADV,Adverb,1.94,1.95
+CONJ,Conjunction,0.67,0.71
+CONTR,Contraction,0.32,0.11
+DET,Determiners,10.86,15.98
+MORPH,Morphology,1.90,3.14
+NOUN,Noun choice,4.57,3.80
+NOUN:INFL,Noun inflection,0.50,0.12
+NOUN:NUM,Noun number,3.34,8.13
+NOUN:POSS,Noun possession,0.51,0.61
+ORTH,Orthography,2.94,1.62
+OTHER,Other,13.26,25.65
+PART,Particle,0.29,0.46
+PREP,Prepositions,11.21,7.69
+PRON,Pronouns,3.51,1.26
+PUNCT,Punctuation,9.71,5.16
+SPELL,Spelling,9.59,0.26
+UNK,Unknown,3.13,2.57
+VERB,Verb choice,7.01,4.31
+VERB:FORM,Verb form,3.55,3.49
+VERB:INFL,Verb inflection,0.19,0.01
+VERB:SVA,Subject-verb agreement,1.52,3.47
+VERB:TENSE,Verb tense,6.04,7.01
+WO,Word order,1.82,0.66

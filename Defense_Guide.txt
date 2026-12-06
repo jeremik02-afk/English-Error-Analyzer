@@ -1,0 +1,30 @@
+ENGLISH ERROR ANALYZER - DEFENSE GUIDE
+Presenter: Jeremik Gittens
+
+WHAT EACH PART OF analyze.py DOES
+1. Path resolves the project directory from the script's location. It keeps the input and output paths correct even if you start from another directory.
+2. Pandas reads grammar_errors.csv into a DataFrame: a table with named columns.
+3. The assertions check the expected columns, 25 unique categories, missing values, allowed percentages, and totals close to 100. Run normally, without Python's -O option, which disables assertions.
+4. FOCUS defines six grammar categories selected for educational relevance.
+5. isin selects those rows. copy creates a separate working table.
+6. gap_pp subtracts FCE_pct from NUCLE_pct. round(2) displays two decimals.
+7. sort_values orders the rows. to_csv saves the comparison table without an extra row-number column.
+8. Matplotlib's Agg backend draws without a desktop window. barh draws horizontal bars, bar_label prints values, and savefig writes PNG images.
+9. The second plot shows signed differences. Orange represents positive gaps and teal represents negative gaps.
+10. The main guard runs main() only when analyze.py is executed as the main program.
+
+METRICS TO EXPLAIN
+Share (%) = the published percentage of all annotated edits in one corpus that belongs to a category.
+Gap (percentage points) = NUCLE share - FCE share.
+Determiners: 15.98 - 10.86 = +5.12 percentage points.
+Prepositions: 7.69 - 11.21 = -3.52 percentage points.
+The selected shares sum to 36.52% for FCE and 45.77% for NUCLE. Remaining categories account for the rest, subject to published rounding.
+Neither measure is a percentage of students or a rate of mistakes per word.
+
+DEMONSTRATION
+Run bash run.sh from the project folder. In the configured Ubuntu copy, run.sh also works through its full path from another folder. Open both PNGs and the comparison CSV in output/.
+If the presentation computer has no Python environment, show the included outputs and explain the code. A fresh Python installation requires dependencies before it can run offline.
+
+FINAL PERSONAL STEPS
+Rehearse the English talk aloud. Open the PowerPoint in the application used for class and check the slideshow. Submit the report, PowerPoint, dataset, analysis, and visualizations to Microsoft Teams before December 7, 2026, 6:00 p.m. Panama time.
+The assignment specifies teamwork. Only the requested student name appears in the materials; confirm with the professor if an individual submission needs approval.

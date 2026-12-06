@@ -1,0 +1,7 @@
+error_code,category,FCE_pct,NUCLE_pct,gap_pp
+PREP,Prepositions,11.21,7.69,-3.52
+DET,Determiners,10.86,15.98,5.12
+VERB:TENSE,Verb tense,6.04,7.01,0.97
+VERB:FORM,Verb form,3.55,3.49,-0.06
+NOUN:NUM,Noun number,3.34,8.13,4.79
+VERB:SVA,Subject-verb agreement,1.52,3.47,1.95
