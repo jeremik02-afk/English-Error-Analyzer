@@ -18,6 +18,15 @@ bash run.sh
 
 If `venv` is unavailable, install your distribution's Python venv support first. `requirements-tested.txt` records the package versions used with Python 3.14.4 in the verified environment. Use the broader `requirements.txt` for another supported Python version.
 
+## Containerized demonstration
+
+```bash
+docker build -t english-error-analyzer .
+docker run --rm -v "$PWD/output:/app/output" english-error-analyzer
+```
+
+The container produces the same CSV and two charts without external data access.
+
 ## Automated checks
 
 Run `python -m unittest discover -s tests -v` to verify input validation, percentage-point calculations and generated files. GitHub Actions runs these tests on pushes and pull requests.
@@ -30,7 +39,7 @@ The analysis writes `output/grammar_comparison.csv`, `output/grammar_comparison.
 - `Presentation_Practice.md`: individual English presentation script and questions.
 - `Defense_Guide.txt`: explanation of the code and demonstration steps in English.
 
-Submit the report and presentation, plus the project ZIP or project files, through Microsoft Teams before December 7, 2026 at 6:00 p.m. (Panama). Submission and the spoken presentation remain the student's responsibility. Only Jeremik Gittens is listed, as requested.
+This repository preserves the completed academic project artifacts, including the report and presentation materials. The reproducible analyzer can be used independently as an educational data-analysis portfolio demonstration.
 
 ## Data dictionary
 - `error_code`: standardized ERRANT error category (unique).
