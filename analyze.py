@@ -8,23 +8,12 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data' / 'grammar_errors.csv'
 OUT = ROOT / 'output'
-FOCUS = ['DET', 'PREP', 'VERB:TENSE', 'NOUN:NUM', 'VERB:FORM', 'VERB:SVA']
+from grammar_analysis import compare_categories
 
 def main():
     OUT.mkdir(exist_ok=True)
     df = pd.read_csv(DATA)
-    # Validate the data before analysis.
-    required = ['error_code', 'category', 'FCE_pct', 'NUCLE_pct']
-    assert list(df.columns) == required, 'Unexpected columns'
-    assert len(df) == 25 and df.error_code.is_unique, 'Invalid category records'
-    assert not df.isna().any().any(), 'Missing values'
-    assert df[['FCE_pct', 'NUCLE_pct']].apply(lambda s: s.between(0, 100).all()).all()
-    assert (df[['FCE_pct', 'NUCLE_pct']].sum().sub(100).abs() <= 0.15).all(), 'Invalid distribution'
-    # Select six teachable grammar categories and rank by FCE percentage.
-    focus = df[df.error_code.isin(FOCUS)].copy()
-    assert len(focus) == len(FOCUS)
-    focus['gap_pp'] = (focus.NUCLE_pct - focus.FCE_pct).round(2)
-    focus = focus.sort_values('FCE_pct', ascending=False)
+    focus = compare_categories(df)
     focus.to_csv(OUT / 'grammar_comparison.csv', index=False)
     totals = focus[['FCE_pct', 'NUCLE_pct']].sum().round(2)
     print('ENGLISH ERROR ANALYZER')
