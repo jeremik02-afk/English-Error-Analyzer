@@ -26,7 +26,7 @@ The analysis writes `output/grammar_comparison.csv`, `output/grammar_comparison.
 - `Presentation_Practice.md`: individual English presentation script and questions.
 - `Defense_Guide.txt`: explanation of the code and demonstration steps in English.
 
-Submit the report and presentation, plus the project ZIP or project files, through Microsoft Teams before December 7, 2026 at 6:00 p.m. (Panama). Submission and the spoken presentation remain the student's responsibility. Only Jeremik Gittens is listed, as requested.
+The report and presentation are retained as original academic deliverables.
 
 ## Data dictionary
 - `error_code`: standardized ERRANT error category (unique).
@@ -39,6 +39,29 @@ Source: Bryant, C., Felice, M., Andersen, Ø. E., & Briscoe, T. (2019). The BEA-
 The dataset transcribes the FCE and NUCLE percentages from the linguistic category section only, not the separate edit-operation section. Labels are simplified for classroom use. The six categories were chosen for their educational relevance, not as the six largest categories overall. Percentages are rounded in the publication. A share of edits is not a percentage of students, nor a rate per word. Differences are descriptive, not causal. The corpora are not a sample of current ITSE students.
 
 AI disclosure: ChatGPT assisted with drafting, Python code and visualization preparation. Verify source and code, run the script, and be ready to explain the results before submitting.
+
+## Architecture and quality checks
+
+```mermaid
+flowchart LR
+    A[Published aggregate CSV] --> B[Validation]
+    B --> C[Category comparison]
+    C --> D[CSV export]
+    C --> E[Matplotlib charts]
+```
+
+- `grammar_analysis.py`: reusable validation and comparison functions.
+- `analyze.py`: command-line entry point and visualization.
+- `tests/`: regression and invalid-input tests.
+- `.github/workflows/ci.yml`: automated tests and analysis on Python 3.11 and 3.12.
+
+To run the tests in the activated virtual environment:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python analyze.py
+```
 
 ## Charts
 
