@@ -18,6 +18,10 @@ bash run.sh
 
 If `venv` is unavailable, install your distribution's Python venv support first. `requirements-tested.txt` records the package versions used with Python 3.14.4 in the verified environment. Use the broader `requirements.txt` for another supported Python version.
 
+## Automated checks
+
+Run `python -m unittest discover -s tests -v` to verify input validation, percentage-point calculations and generated files. GitHub Actions runs these tests on pushes and pull requests.
+
 ## Outputs and submission files
 The analysis writes `output/grammar_comparison.csv`, `output/grammar_comparison.png`, and `output/percentage_point_gaps.png`. The included outputs also allow an offline demonstration.
 
